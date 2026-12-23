@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diséñate un bolso</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#5a2a6e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235a2a6e'/><path d='M16 26C2 16 7 6 16 12c9-6 14 4 0 14z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{--pared:#cdb9f2;--ciruela:#5a2a6e;--tinta:#2b1236;--limon:#f3f27a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pared);color:var(--tinta);font:500 18px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:940px;margin:auto;padding:26px 20px 40px;display:grid;gap:22px}
+h1{font:400 clamp(35px,10vw,56px)/1.02 "Yeseva One",serif;margin:0;text-wrap:balance}
+header p{margin:10px 0 0;text-wrap:pretty}
+#vitrina{background:var(--pared);position:sticky;top:0;z-index:2;margin:0 -20px;padding:8px 20px 12px}
+#vitrina svg{display:block;width:min(100%,45vh);height:auto;margin:auto;background:var(--ciruela);border-radius:180px 180px 0 0}
+#bolso{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:200px 268px}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend{font:400 24px/1.1 "Yeseva One",serif;padding:0;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+label{position:relative;cursor:pointer}
+input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{display:block;padding:12px 17px;border:2px solid var(--ciruela);border-radius:99px;background:#fff}
+input:checked+span{background:var(--ciruela);color:#fff}
+input:focus-visible+span{outline:4px solid #fff;outline-offset:2px}
+.color span{display:flex;align-items:center;gap:9px;padding:9px 16px 9px 10px}
+.color i{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+#avisar{display:block;text-align:center;text-decoration:none;background:var(--tinta);color:var(--limon);font:700 20px/1.2 Figtree,sans-serif;padding:20px;border-radius:16px}
+#avisar:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#encargo{margin:0 0 16px;font-size:19px;min-height:54px;text-wrap:pretty}
+@media(min-width:800px){main{grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}header{grid-column:1/-1}#vitrina{top:24px;margin:0;padding:0}#vitrina svg{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Te toca un bolso, y lo diseñas tú</h1><p>Quique saldrá a buscar el que más se le parezca. Pónselo fácil.</p></header>
+  <div id="vitrina"><svg viewBox="0 0 400 320" role="img" aria-label="Tu bolso"><path d="M200-40L70 290h260z" fill="#7a4492"/><ellipse cx="200" cy="286" rx="150" ry="22" fill="#fff"/><path d="M50 286a150 22 0 0 0 300 0v40H50z" fill="#d8c9ee"/><g id="bolso"></g></svg></div>
+  <form id="taller">
+    <div id="campos"></div>
+    <p id="encargo" role="status"></p>
+    <a id="avisar" target="_blank" rel="noopener">Encargárselo a Quique</a>
+  </form>
+</main>
+<script src="../comun.js"></script>
+<script>
+{
+const CAMPOS={
+  forma:['Forma',[['Bandolera','bandolera'],['De hombro','hombro'],['Shopper','shopper'],['Saco','saco']]],
+  color:['Color',[['Burdeos','#8a1f3b'],['Negro','#2a2630'],['Camel','#c08345'],['Verde','#2f7a55'],['Azul','#3768c4'],['Rosa','#f39ab8']]],
+  detalle:['Detalle',[['Liso','liso'],['Cadena dorada','cadena'],['Flecos','flecos']]],
+  cabe:['¿Qué tiene que caber?',[['Móvil y llaves',.8],['Mi vida entera',.95],['Mi vida y las cosas de Quique',1.12]]]
+};
+const $=s=>document.querySelector(s);
+$('#campos').innerHTML=Object.entries(CAMPOS).map(([k,[t,ops]])=>`<fieldset${k==='color'?' class="color"':''}><legend>${t}</legend><div class="ops">${ops.map(([n,v],i)=>`<label><input type="radio" name="${k}" value="${i}"${i?'':' checked'}><span>${k==='color'?`<i style="background:${v}"></i>`:''}${n}</span></label>`).join('')}</div></fieldset>`).join('');
+const FORMAS={
+  bandolera:{asa:'M112 190C62 0 338 0 288 190',cuerpo:c=>`<path d="M100 184q0-14 14-14h172q14 0 14 14l6 78q1 18-18 18H112q-19 0-18-18z" fill="${c}"/><path d="M94 262q-1 18 18 18h176q19 0 18-18l-1-12H95z" fill="#000" opacity=".2"/><path d="M98 170h204v28q0 46-102 50-102-4-102-50z" fill="${c}"/><path d="M98 198q0 46 102 50 102-4 102-50v7q0 48-102 52-102-4-102-52z" fill="#000" opacity=".28"/><rect x="186" y="234" width="28" height="24" rx="6" fill="#f0c14b"/>`,anclas:[[112,186],[288,186]],flecos:[104,296,208]},
+  hombro:{asa:'M108 206C118 80 282 80 292 206',cuerpo:c=>`<path d="M84 204q116-34 232 0 14 66-34 76H118q-48-10-34-76z" fill="${c}"/><path d="M82 236q0 38 36 44h164q36-6 36-44-116 40-236 0z" fill="#000" opacity=".2"/><path d="M94 212q106-28 212 0" fill="none" stroke="#f0c14b" stroke-width="5"/><rect x="286" y="206" width="9" height="26" rx="4" fill="#f0c14b"/>`,anclas:[[108,204],[292,204]],flecos:[92,308,220]},
+  shopper:{asa:'M150 150C150 40 250 40 250 150',cuerpo:c=>`<path d="M96 142h208l-16 128q-1 10-12 10H124q-11 0-12-10z" fill="${c}"/><path d="M110 254l2 16q1 10 12 10h152q11 0 12-10l2-16z" fill="#000" opacity=".22"/><path d="M96 142h208l-2 14H98z" fill="#000" opacity=".22"/><rect x="176" y="186" width="48" height="26" rx="4" fill="#f0c14b"/>`,anclas:[[150,168],[250,168]],flecos:[110,290,206]},
+  saco:{asa:'M136 152C120 30 280 30 264 152',cuerpo:c=>`<path d="M126 146q74 22 148 0 4 18 14 60 12 74-26 74H138q-38 0-26-74 10-42 14-60z" fill="${c}"/><path d="M108 236q-2 44 30 44h124q32 0 30-44-92 22-184 0z" fill="#000" opacity=".22"/><ellipse cx="200" cy="147" rx="74" ry="13" fill="${c}"/><ellipse cx="200" cy="147" rx="66" ry="9" fill="#000" opacity=".45"/><path d="M121 172q79 24 158 0" fill="none" stroke="#f0c14b" stroke-width="5"/><path d="M200 184l-14 38M200 184l14 38" stroke="#f0c14b" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="184" r="7" fill="#f0c14b"/>`,anclas:[[136,156],[264,156]],flecos:[116,284,206]}
+};
+function pinta(){
+  const d=new FormData($('#taller')),[forma,color,detalle,cabe]=Object.keys(CAMPOS).map(k=>CAMPOS[k][1][d.get(k)]);
+  const f=FORMAS[forma[1]],cad=detalle[1]==='cadena';
+  const asa=cad?`<path d="${f.asa}" fill="none" stroke="#f0c14b" stroke-width="11" stroke-linecap="round" stroke-dasharray="7 13"/><path d="${f.asa}" fill="none" stroke="#f0c14b" stroke-width="4"/>`:`<path d="${f.asa}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="15"/><path d="${f.asa}" fill="none" stroke="${color[1]}" stroke-width="11"/>`;
+  const [x1,x2,y]=f.flecos,n=Math.round((x2-x1)/11),paso=(x2-x1)/n;
+  const flecos=detalle[1]==='flecos'?Array.from({length:n},(_,k)=>{const t=`<rect x="${(x1+k*paso+.7).toFixed(1)}" y="${y}" width="${(paso-1.4).toFixed(1)}" height="${k%2?50:56}" rx="3"`;return `${t} fill="${color[1]}" stroke="#000" stroke-opacity=".35" stroke-width="1.500"/>${k%2?`${t} fill="#fff" opacity=".13"/>`:''}`}).join('')+`<rect x="${x1-3}" y="${y-5}" width="${x2-x1+6}" height="11" rx="5" fill="${color[1]}"/><rect x="${x1-3}" y="${y-5}" width="${x2-x1+6}" height="11" rx="5" fill="#000" opacity=".3"/>`:'';
+  $('#bolso').innerHTML=asa+f.cuerpo(color[1])+f.anclas.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="7" fill="#f0c14b"/>`).join('')+flecos;
+  $('#bolso').style.transform=`scale(${cabe[1]})`;
+  const desc=`${forma[0].toLowerCase()}, ${color[0].toLowerCase()}, ${{liso:'liso',cadena:'con cadena dorada',flecos:'con flecos'}[detalle[1]]}`;
+  const dentro=cabe[0][0].toLowerCase()+cabe[0].slice(1);
+  $('#encargo').textContent=`Tu encargo: ${desc}. Dentro: ${dentro}.`;
+  $('#avisar').href=whatsapp(`¡Me ha tocado un bolso! Lo quiero así: ${desc}. Tiene que caber: ${dentro}. Suerte.`);
+}
+$('#taller').onchange=pinta;$('#taller').onsubmit=e=>e.preventDefault();pinta();
+}
+</script>
+</body>
+</html>

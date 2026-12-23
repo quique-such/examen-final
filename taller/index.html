@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Se busca pareja para plan</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d6b57">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d6b57'/><path d='M16 26C2 16 7 6 16 12c9-6 14 4 0 14z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@500;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+:root{--muro:#1d6b57;--tinta:#16221f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--tinta);font:500 16px/1.32 Karla,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:linear-gradient(90deg,#0000 calc(100% - 3px),#175747 0) 0 0/96px 46px,linear-gradient(#0000 calc(100% - 3px),#175747 0) 0 0/100% 46px,var(--muro)}
+main{max-width:860px;margin:auto;padding:24px 14px 210px}
+h1,h2{font-family:"Londrina Solid",Impact,sans-serif;margin:0;line-height:1}
+.papel{position:relative;box-shadow:0 3px 0 #0f3f33}
+.papel::before{content:"";position:absolute;left:50%;top:-9px;width:62px;height:23px;margin-left:-31px;background:#fff;opacity:.62;transform:rotate(-3deg)}
+#aviso{background:#fff;padding:28px 20px 22px;text-align:center;transform:rotate(-1deg);margin-bottom:28px}
+#aviso h1{font-weight:900;font-size:clamp(42px,12vw,66px);text-wrap:balance}
+#aviso p{font-size:18px;margin:10px auto 0;max-width:430px;text-wrap:balance}
+#planes{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+@media(min-width:700px){#planes{grid-template-columns:repeat(3,1fr);gap:32px 24px}}
+.plan{background:var(--c);display:flex;flex-direction:column;transform:rotate(var(--r))}
+.plan svg{display:block;width:62%;margin:20px auto 4px}
+.plan h2{font-size:31px;font-weight:900;padding:0 12px;text-align:center}
+.plan p{margin:7px 12px 14px;text-align:center;flex:1;text-wrap:balance}
+.tiras{border:0;background:none;padding:0;color:inherit;font:700 15px/1 Karla,sans-serif;display:grid;grid-template-columns:repeat(5,1fr);height:104px;cursor:pointer;border-top:2px dashed var(--tinta)}
+.tiras span{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;border-right:2px dashed var(--tinta);background:var(--c)}
+.tiras span:last-child{border:0}
+.tiras:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.elegido .tiras span:nth-child(3){animation:cae 1s cubic-bezier(.5,0,.9,.6) forwards}
+.elegido .tiras{background:linear-gradient(var(--muro) 0 0) 50% 0/calc(20% + 1px) 100% no-repeat}
+#hoja{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:20px 18px 22px;text-align:center;box-shadow:0 -4px 0 #0f3f33;animation:sube .4s .5s cubic-bezier(.2,.9,.3,1) both}
+#hoja h2{font-size:29px;font-weight:900;margin-bottom:14px;text-wrap:balance}
+#avisar{display:block;max-width:460px;margin:auto;background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:18px;border-radius:8px}
+#avisar:focus-visible{outline:4px solid #f36f3d;outline-offset:3px}
+@keyframes cae{30%{transform:translateY(14px) rotate(-9deg);opacity:1}to{transform:translate(26px,340px) rotate(80deg);opacity:0}}
+@keyframes sube{from{transform:translateY(110%)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<main>
+  <header id="aviso" class="papel"><h1>Se busca pareja para plan</h1><p>Te toca un plan conmigo. Arranca la tira del que más te apetezca. Quique va a todos y no puede quejarse.</p></header>
+  <div id="planes"></div>
+</main>
+<aside id="hoja" role="status" hidden><h2 id="elegido"></h2><a id="avisar" target="_blank" rel="noopener">Decírselo a Quique</a></aside>
+<script src="../comun.js"></script>
+<script>
+{
+const PLANES=[
+  ['Cerámica','Nos vamos a Manises. Saldrá torcido y habrá que usarlo siempre.','un taller de cerámica en Manises','#ffb27a','<path d="M22 46h76q-4 40-24 40H46q-20 0-24-40z" fill="#b5532d"/><ellipse cx="60" cy="46" rx="38" ry="9" fill="#7c341a"/><path d="M24 58q36 14 72 2" stroke="#fff" stroke-width="5" fill="none"/><ellipse cx="60" cy="90" rx="46" ry="8" fill="#16221f"/>'],
+  ['Paella','Aprendemos a hacerla bien y sin chorizo. Friega Quique.','un taller de paella','#ffe15a','<path d="M4 50h112" stroke="#d12f50" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="52" r="45" fill="#16221f"/><circle cx="60" cy="52" r="38" fill="#f3a52d"/><g fill="none" stroke="#4c8a2f" stroke-width="6" stroke-linecap="round"><path d="M38 40l14-8M74 34l12 8M44 70l14 6M80 62l-4 12"/></g><g fill="#a5562a"><rect x="54" y="42" width="17" height="12" rx="5"/><rect x="30" y="52" width="14" height="11" rx="5"/><rect x="64" y="62" width="13" height="10" rx="4"/></g><g fill="#fff"><circle cx="60" cy="27" r="5"/><circle cx="86" cy="52" r="5"/><circle cx="50" cy="60" r="5"/></g>'],
+  ['Agua de Valencia','Una ruta que empieza con zumo de naranja. Volvemos en taxi.','una ruta de Agua de Valencia','#ff9ec0','<path d="M22 22h50l-5 62q-1 8-8 8H35q-7 0-8-8z" fill="#fff"/><path d="M24 40h46l-4 44q-1 5-6 5H34q-5 0-6-5z" fill="#ff9a1f"/><path d="M72 34q22 0 18 20-4 16-22 16" fill="none" stroke="#16221f" stroke-width="6"/><path d="M22 22h50l-5 62q-1 8-8 8H35q-7 0-8-8z" fill="none" stroke="#16221f" stroke-width="5" stroke-linejoin="round"/><circle cx="76" cy="20" r="16" fill="#ff9a1f" stroke="#16221f" stroke-width="4"/><path d="M76 8v24M65 14l22 12M87 14L65 26" stroke="#fff" stroke-width="3"/><g fill="#fff"><circle cx="40" cy="56" r="3"/><circle cx="54" cy="66" r="3"/><circle cx="42" cy="76" r="3"/></g>'],
+  ['Albufera','Paseo en barca al atardecer. No rema Quique, tranquila.','un paseo en barca por la Albufera al atardecer','#a9dcff','<circle cx="82" cy="46" r="22" fill="#ff8a3c"/><path d="M0 60h120v40H0z" fill="#2f6fb5"/><path d="M66 70h34M72 80h24" stroke="#ffb27a" stroke-width="5" stroke-linecap="round"/><path d="M46 62V6" stroke="#16221f" stroke-width="5"/><path d="M50 10q32 18 24 44H50z" fill="#fff"/><path d="M8 62h78q-6 20-20 20H28Q14 82 8 62z" fill="#16221f"/>'],
+  ['Pintar con vino','En Ruzafa. Con la segunda copa, el cuadro mejora mucho.','una tarde de pintura y vino','#c9b6ff','<path d="M30 92L46 16M78 92L62 16M54 16v-8" stroke="#8a4b2a" stroke-width="6" stroke-linecap="round"/><path d="M18 20h72v50H18z" fill="#fff" stroke="#16221f" stroke-width="4"/><circle cx="72" cy="35" r="8" fill="#f3952d"/><path d="M20 68l22-26 16 18 10-10 20 18z" fill="#3768c4"/><path d="M92 54h20q0 20-10 20t-10-20z" fill="#8a1f3b"/><path d="M102 74v16M95 92h14" stroke="#16221f" stroke-width="4"/>'],
+  ['Concierto','Eliges tú el grupo. Quique se aprende dos canciones.','un concierto, y elijo yo el grupo','#b6eb8a','<path d="M52 48l-30 38q-4 6-10 2" fill="none" stroke="#16221f" stroke-width="5"/><path d="M50 40l18 18-38 30-8-8z" fill="#16221f"/><circle cx="72" cy="36" r="24" fill="#8d9894"/><path d="M52 24l34 34M60 14l34 34M50 38l28-28M56 52l38-38M66 60l30-30" stroke="#16221f" stroke-width="3"/><path d="M104 60l12 6M100 74l8 10M106 44h12" stroke="#e8404e" stroke-width="5" stroke-linecap="round"/>']
+];
+const $=s=>document.querySelector(s);
+$('#planes').innerHTML=PLANES.map(([t,d,,c,s],i)=>`<article class="plan papel" style="--c:${c};--r:${[-1.4,1.2,.8,-1,-.7,1.5][i%6]}deg"><svg viewBox="0 0 120 100" aria-hidden="true">${s}</svg><h2>${t}</h2><p>${d}</p><button type="button" class="tiras" aria-label="Me apunto: ${t}">${'<span>Me apunto</span>'.repeat(5)}</button></article>`).join('');
+$('#planes').onclick=e=>{
+  const p=e.target.closest('.plan');if(!p)return;
+  for(const x of $('#planes').children)x.classList.toggle('elegido',x===p);
+  const [t,,frase]=PLANES[[...$('#planes').children].indexOf(p)];
+  $('#elegido').textContent=`Apuntados los dos: ${t}`;
+  $('#avisar').href=whatsapp(`¡Me ha tocado un plan contigo! He elegido ${frase}. No puedes quejarte.`);
+  $('#hoja').hidden=false;
+};
+}
+</script>
+</body>
+</html>

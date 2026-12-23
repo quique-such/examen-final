@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>He encontrado esta cámara</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Tiene fotos dentro. Enciéndela.">
+<meta name="theme-color" content="#b9c9d8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='8' width='28' height='19' rx='4' fill='%237f97ad'/><circle cx='16' cy='17.5' r='7' fill='%23182430'/><circle cx='16' cy='17.5' r='3' fill='%2362b5e8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--metal:#b9c9d8;--luz:#eaf1f7;--sombra:#7f97ad;--tinta:#182430;--fecha:#ff9a2e;--chicle:#ff5fa2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;color:#fff;font:15px/1.5 Michroma,system-ui,sans-serif;background:#1f5fa8;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cam{max-width:452px;margin:auto;min-height:100vh;min-height:100dvh;padding:22px 14px 26px;display:flex;flex-direction:column;justify-content:center}
+#texto{font:31px/1.05 VT323,monospace;height:98px;display:flex;align-items:flex-end;justify-content:center;margin:0 8px 14px;text-align:center;text-wrap:balance}
+#cuerpo{position:relative;margin-top:50px;color:var(--tinta);border-radius:22px 22px 28px 28px;padding:12px 14px 16px;background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 3px),linear-gradient(105deg,var(--luz),var(--metal) 40%,#dbe6ef 60%,#9db2c5);box-shadow:inset 0 0 0 2px #fff,inset 0 -8px 0 #8299ae,0 9px 0 #17477d}
+#tapa{position:absolute;left:0;bottom:calc(100% - 4px);width:100%;z-index:-1}
+#marca{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px 7px}
+#marca b{font-size:17px;font-weight:400}#marca span{font-size:10px}
+#lcd{background:#0a0f14;border-radius:12px;padding:12px;box-shadow:0 0 0 2px #5d7489}
+#foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:#05080b;border-radius:3px;font:26px/1.05 VT323,monospace;color:#fff}
+#imagen{position:absolute;inset:0;transition:transform .25s}
+#imagen.zoom{transform:scale(2)}
+#imagen svg,#imagen img{display:block;width:100%;height:100%;object-fit:cover}
+#fecha{position:absolute;right:12px;bottom:8px;font-size:30px;color:var(--fecha);text-shadow:0 0 2px #000,0 0 3px #000,0 0 8px #c33d00}
+#osd{position:absolute;left:12px;top:8px;text-shadow:0 1px 2px #000,0 0 4px #000}
+#menu{position:absolute;inset:0;background:#123a7a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:12px}
+#menu p{margin:0;text-wrap:balance}#menu .gordo{font-size:44px;line-height:.95}
+#menu div{display:flex;gap:12px}
+#menu button{background:none;color:#fff;border:2px solid #fff;padding:11px 16px;font:26px/1 VT323,monospace}
+#menu button.sel{background:#ffd84a;border-color:#ffd84a;color:#123a7a}
+#mandos{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0 34px}
+#encendido{text-align:center;font-size:13px}
+#boton{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 10px;border-radius:50%;border:3px solid #6a8298;background:radial-gradient(circle at 35% 28%,#fff,#c3d1de 70%)}
+#boton svg{width:32px;stroke:#5d7489}
+.on #boton svg{stroke:#0f9d4a}
+.off #boton{border-color:var(--chicle);animation:llama 1.3s infinite}.off #boton svg{stroke:#d42a78}
+#rueda{position:relative;width:148px;height:148px;border-radius:50%;background:#a5b8c9;box-shadow:inset 0 0 0 3px #6a8298,inset 0 0 0 6px #dbe6ef}
+#rueda button{position:absolute;border:0;background:none;display:grid;place-items:center}
+#ant,#sig{top:20px;width:46px;height:108px}#ant{left:0}#sig{right:0}
+#rueda svg{width:26px;fill:var(--tinta)}
+#ok{inset:43px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#d3dee8 70%)!important;box-shadow:0 0 0 3px #6a8298;font-size:20px}
+#rueda button:active,#boton:active{transform:scale(.94)}
+.off #rueda button{opacity:.35;cursor:default}
+@keyframes llama{50%{box-shadow:0 0 0 9px #ff5fa255}}
+#fin{min-height:100vh;min-height:100dvh;background:#1f5fa8;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:200px 22px 32px}
+#copias{position:absolute;inset:0;max-width:560px;margin:auto;pointer-events:none}
+.copia{position:absolute;width:min(43vw,220px);background:#fff;padding:8px 8px 24px;box-shadow:0 4px 0 #17477d;transform:rotate(var(--r));animation:cae .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d)}
+.copia svg,.copia img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#regalo{width:min(78vw,370px);position:relative;animation:llega .8s 1s cubic-bezier(.2,1.5,.4,1) both}
+#fin h1{position:relative;font-weight:400;font-size:clamp(25px,7vw,38px);line-height:1.25;margin:24px 0 12px;max-width:560px;text-wrap:balance}
+#fin p{position:relative;font:28px/1.1 VT323,monospace;margin:0 0 22px;max-width:420px;text-wrap:balance}
+#avisar{position:relative;background:#fff;color:#17477d;border-radius:99px;padding:16px 26px;text-decoration:none}
+#otra{position:relative;background:none;color:#fff;border:0;padding:16px;margin-top:6px;text-decoration:underline}
+@media(max-height:680px){#cam{padding:4px 14px 18px}#texto{font-size:27px;height:64px;margin-bottom:8px}#lcd #foto{aspect-ratio:3/2}#mandos{padding-top:9px}#boton{width:64px;height:64px;margin-bottom:6px}}
+@keyframes cae{from{transform:translateY(-120vh) rotate(calc(var(--r)*5))}}
+@keyframes llega{from{transform:scale(0) rotate(-25deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="cam" class="off">
+  <div id="texto" aria-live="polite"></div>
+  <div id="cuerpo">
+    <svg id="tapa" viewBox="0 0 360 54" aria-hidden="true"><path d="M92 54l12-44q3-8 12-8h104q9 0 12 8l12 44z" fill="#b9c9d8"/><path d="M92 54l12-44q3-8 12-8h12l-10 52z" fill="#dbe6ef"/><rect x="146" y="13" width="44" height="28" rx="7" fill="#5d7489"/><rect x="152" y="18" width="32" height="18" rx="4" fill="#0a0f14"/><circle cx="208" cy="27" r="5" fill="#5dff7a"/><path d="M252 54V32q0-5 5-5h30q5 0 5 5v22z" fill="#5d7489"/><path d="M259 28v26M266 28v26M273 28v26M280 28v26M287 28v26" stroke="#93a9bd" stroke-width="3"/><path d="M300 54V40h42v14z" fill="#93a9bd"/><rect x="304" y="27" width="34" height="16" rx="7" fill="#fff"/><rect x="304" y="35" width="34" height="8" rx="4" fill="#c3d1de"/><path d="M28 54V41q0-4 4-4h40q4 0 4 4v13z" fill="#93a9bd"/><rect x="34" y="42" width="36" height="12" fill="#fffbe0"/></svg>
+    <div id="marca"><b>Recuerdix</b><span>3.2 megapíxeles</span></div>
+    <div id="lcd">
+      <div id="foto"><div id="imagen"></div><div id="osd" hidden></div><div id="fecha" hidden></div><div id="menu" hidden></div></div>
+    </div>
+    <div id="mandos">
+      <div id="encendido"><button id="boton" type="button" aria-labelledby="rotulo"><svg viewBox="0 0 32 32" fill="none" stroke-width="3.500" stroke-linecap="round" aria-hidden="true"><path d="M16 4v11M9.500 8a11 11 0 1 0 13 0"/></svg></button><span id="rotulo">Encender</span></div>
+      <div id="rueda">
+        <button id="ant" type="button" aria-label="Foto anterior"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M20 3v20L4 13z"/></svg></button>
+        <button id="ok" type="button">OK</button>
+        <button id="sig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3v20l16-10z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+<section id="fin" hidden>
+  <div id="copias" aria-hidden="true"></div>
+  <svg id="regalo" viewBox="0 0 360 270" role="img" aria-label="Una cámara digital plateada con un lazo rosa">
+    <rect x="112" y="52" width="70" height="26" rx="8" fill="#8aa0b4"/><rect x="262" y="56" width="46" height="20" rx="7" fill="#ff5fa2"/>
+    <rect x="22" y="68" width="316" height="186" rx="28" fill="#dfe8f0"/><path d="M22 176h316v50a28 28 0 0 1-28 28H50a28 28 0 0 1-28-28z" fill="#b5c6d5"/>
+    <rect x="250" y="88" width="62" height="30" rx="6" fill="#fffbe0" stroke="#7f97ad" stroke-width="4"/><circle cx="222" cy="102" r="8" fill="#182430"/>
+    <circle cx="180" cy="168" r="72" fill="#7f97ad"/><circle cx="180" cy="168" r="60" fill="#eef4f8"/><circle cx="180" cy="168" r="48" fill="#182430"/><circle cx="180" cy="168" r="29" fill="#24527c"/><circle cx="180" cy="168" r="14" fill="#62b5e8"/><circle cx="163" cy="150" r="9" fill="#fff"/>
+    <text x="248" y="238" font-family="Michroma,sans-serif" font-size="11" fill="#182430">Recuerdix</text>
+    <path d="M58 68h26v186H58z" fill="#ff5fa2"/><path d="M71 70C40 70-2 52 8 24S62 28 71 70z" fill="#ff5fa2"/><path d="M71 70C102 70 144 52 134 24S80 28 71 70z" fill="#ff5fa2"/><path d="M71 68C50 62 22 48 25 37s30 4 46 31zM71 68c21-6 49-20 46-31s-30 4-46 31z" fill="#c42f70"/><rect x="57" y="55" width="28" height="26" rx="10" fill="#ff8fbf"/>
+  </svg>
+  <h1 tabindex="-1" id="titulo"></h1>
+  <p id="cierre"></p>
+  <a id="avisar" target="_blank" rel="noopener">Decírselo a Quique</a>
+  <button id="otra" type="button">Verla otra vez</button>
+</section>
+<script src="../comun.js"></script>
+<script>
+{
+const cara=(ojo)=>`<circle cx="-14" cy="3" r="4.5" fill="${ojo}"/><circle cx="14" cy="3" r="4.5" fill="${ojo}"/><path d="M-14 17q14 17 28 0z" fill="#8f1c2f"/>`;
+const ella=(x,y,s,ojo='#23130d')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 0C-54-66 54-66 46 0L58 92H-58Z" fill="#3a2118"/><path d="M-13 28h26v34h-26z" fill="#dc9a76"/><path d="M-76 190C-78 84-44 56 0 60S78 84 76 190Z" fill="#ff5fa2"/><ellipse rx="37" ry="42" fill="#f6bf9d"/><path d="M-39 0C-36-54 36-54 39 0 24-8 8-20 0-34-8-18-22-6-39 0Z" fill="#3a2118"/>${cara(ojo)}</g>`;
+const el=(x,y,s,ojo='#23130d')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15 28h30v34h-30z" fill="#cf8d68"/><path d="M-88 190C-90 84-50 56 0 60S90 84 88 190Z" fill="#2f6fb5"/><circle cx="-38" cy="4" r="9" fill="#e5a47e"/><circle cx="38" cy="4" r="9" fill="#e5a47e"/><ellipse rx="38" ry="43" fill="#efb28e"/><path d="M-40-2C-50-60 50-62 40-2 36-18 22-24 0-22S-36-18-40-2Z" fill="#2a1a14"/>${cara(ojo)}</g>`;
+const svg=d=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
+const DIBUJO=[
+  svg(`<path d="M0 0h400v300H0z" fill="#8ed3f2"/><path d="M0 150h400v70H0z" fill="#2d9cc4"/><path d="M0 210q200-26 400 0v90H0z" fill="#f4dc9c"/>${ella(108,140,1)}${el(212,130,1)}<defs><filter id="fd"><feGaussianBlur stdDeviation="5"/></filter></defs><path d="M420 10C320 0 236 62 250 152s90 142 170 130Z" fill="#e79a7d" filter="url(#fd)"/><path d="M420 60C350 56 296 96 304 152s60 92 116 86Z" fill="#f2b59d" filter="url(#fd)"/>`),
+  svg(`<path d="M0 0h400v300H0z" fill="#1a1430"/><g fill="#ffd84a" opacity=".55"><circle cx="50" cy="50" r="13"/><circle cx="120" cy="30" r="9"/><circle cx="270" cy="34" r="14"/><circle cx="350" cy="70" r="10"/><circle cx="200" cy="58" r="8"/></g>${ella(130,140,1.05,'#ff1f1f')}${el(262,130,1.05,'#ff1f1f')}`),
+  svg(`<path d="M0 0h400v300H0z" fill="#fff"/><path d="M0 0h50v300H0zM100 0h50v300h-50zM200 0h50v300h-50zM300 0h50v300h-50z" fill="#e3424f" opacity=".55"/><path d="M0 0h400v50H0zM0 100h400v50H0zM0 200h400v50H0z" fill="#e3424f" opacity=".55"/><circle cx="200" cy="152" r="118" fill="#c9d3dc"/><circle cx="200" cy="148" r="116" fill="#fff"/><circle cx="200" cy="148" r="80" fill="#eef2f6"/><path d="M160 130c14-20 54-16 60 4s-22 14-30 26-44-8-30-30z" fill="#c4502b" opacity=".75"/><g fill="#a8682f"><circle cx="230" cy="172" r="5"/><circle cx="244" cy="160" r="3"/><circle cx="222" cy="186" r="3"/><circle cx="168" cy="186" r="4"/></g><path d="M243 112q14 6 10 20" fill="none" stroke="#4c9a4a" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="#7f8b98" stroke-linecap="round"><path d="M40 60v60q0 14 14 14t14-14V60M54 60v190" stroke-width="7"/><path d="M344 250V60q26 40 18 96h-18" stroke-width="7" fill="#aab6c2"/></g>`),
+  svg(`<path d="M0 0h400v300H0z" fill="#a9dcf0"/><path d="M0 190h400v110H0z" fill="#69b35c"/><path d="M52 90h18v120H52zM330 80h20v130h-20z" fill="#7b4a2b"/><circle cx="60" cy="80" r="48" fill="#3f8d4a"/><circle cx="340" cy="70" r="56" fill="#3f8d4a"/><defs><filter id="fm" x="-60%" width="220%"><feGaussianBlur stdDeviation="17 1"/></filter></defs><g filter="url(#fm)">${ella(206,136,1.1)}</g>`),
+  svg(`<path d="M0 0h400v300H0z" fill="#ff9a5c"/><path d="M0 0h400v90H0z" fill="#f2668b"/><circle cx="200" cy="150" r="62" fill="#ffe08a"/><path d="M0 210l70-80 60 60 50-40 60 50 70-90 90 100v90H0z" fill="#6b3a78"/><path d="M0 240h400v60H0z" fill="#3d2458"/><path d="M60 300c4-50 50-66 98-68h84c48 2 94 18 98 68z" fill="#2f6fb5"/><path d="M168 200h64v44h-64z" fill="#cf8d68"/><circle cx="117" cy="146" r="17" fill="#e5a47e"/><circle cx="283" cy="146" r="17" fill="#e5a47e"/><path d="M120 150C106 30 294 30 280 150c-4 50-34 74-80 74s-76-24-80-74z" fill="#2a1a14"/><path d="M180 84q18-16 34 2M172 102q28-18 52 2" fill="none" stroke="#4a3026" stroke-width="5" stroke-linecap="round"/>`)
+];
+const FOTOS=[
+  {foto:'',fecha:"14 08 '04",texto:'Preciosa. El dedo también quería salir.'},
+  {foto:'',fecha:"31 12 '04",texto:'Ojos rojos. O era el flash, o las horas.'},
+  {foto:'',fecha:"02 03 '05",texto:'«Espera, que hago una foto». Tarde.'},
+  {foto:'',fecha:"19 05 '05",texto:'Dijiste que no te estabas moviendo.'},
+  {foto:'',fecha:"07 09 '05",texto:'Atardecer inolvidable. Lo tapa Quique.'}
+];
+const TITULO='Te regalo una cámara del 2000';
+const CIERRE='Hace fotos peores que tu móvil. Por eso es mejor. La primera, juntos.';
+const $=s=>document.querySelector(s),espera=ms=>new Promise(r=>setTimeout(r,ms));
+const imagen=i=>FOTOS[i].foto?`<img src="${FOTOS[i].foto}" alt="">`:DIBUJO[i%DIBUJO.length];
+let ac,i=0,modo='off',sel=0,vez=0;
+function pi(f,d=.09,cuando=0,tipo='square',v=.05){try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+cuando;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+const muestra=(id,si)=>{$(id).hidden=!si};
+function foto(){
+  modo='foto';$('#imagen').className='';$('#imagen').innerHTML=imagen(i);
+  muestra('#menu',0);muestra('#osd',1);muestra('#fecha',1);
+  $('#osd').textContent=`Foto ${i+1} de ${FOTOS.length}`;$('#fecha').textContent=FOTOS[i].fecha;$('#texto').textContent=FOTOS[i].texto;
+}
+function llena(){
+  modo='llena';sel=0;for(let k=0;k<3;k++)pi(420,.14,k*.2);
+  $('#menu').innerHTML='<p class="gordo">Memoria llena</p><p>¿Borramos alguna foto?</p><div><button type="button">No</button><button type="button">Ni de broma</button></div>';
+  muestra('#menu',1);$('#texto').textContent='Aquí ya no caben más recuerdos.';
+  for(const b of $('#menu').querySelectorAll('button'))b.onclick=decide;
+  marca();
+}
+function marca(){$('#menu').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('sel',k===sel))}
+async function decide(){
+  const v=vez;modo='espera';pi(1200);$('#menu').innerHTML='<p class="gordo">Eso pensaba</p>';
+  $('#texto').textContent='Entonces te hace falta una cámara de verdad.';
+  await espera(2600);if(v!==vez)return;
+  const sitio=[['-4%','1%',-11],['auto','-2%',9,'-5%'],['28%','7%',-3],['-12%','23%',7],['auto','22%',-8,'-12%']];
+  $('#copias').innerHTML=FOTOS.slice(0,5).map((_,k)=>{const [l,t,r,d]=sitio[k];return `<div class="copia" style="left:${l};top:${t};${d?`right:${d};`:''}--r:${r}deg;--d:${k*.13}s">${imagen(k)}</div>`}).join('');
+  $('#titulo').textContent=TITULO;$('#cierre').textContent=CIERRE;$('#avisar').href=whatsapp('¡Me ha tocado la cámara del 2000! ¿Cuándo hacemos la primera foto?');
+  $('#cam').hidden=true;$('#fin').hidden=false;scrollTo(0,0);$('#titulo').focus({preventScroll:true});
+  [523,659,784,1047].forEach((f,k)=>pi(f,.3,1+k*.13,'triangle',.12));
+}
+function mueve(d){
+  if(modo==='llena'){pi(900,.05);sel=1-sel;marca()}
+  else if(modo==='foto'&&i+d>=0){pi(900,.05);i+=d;i<FOTOS.length?foto():llena()}
+}
+$('#ant').onclick=()=>mueve(-1);$('#sig').onclick=()=>mueve(1);
+$('#ok').onclick=()=>{if(modo==='llena')decide();else if(modo==='foto'){pi(1300,.05);$('#imagen').classList.toggle('zoom')}};
+async function enciende(){
+  const v=++vez;modo='espera';i=0;$('#cam').className='on';$('#rotulo').textContent='Apagar';
+  [660,880,1320].forEach((f,k)=>pi(f,.12,k*.12));
+  $('#menu').innerHTML='<p class="gordo">Hola, Alba</p><p>Batería: poca, como siempre</p>';muestra('#menu',1);
+  $('#texto').textContent='Usa las flechas para pasar las fotos. OK hace zoom.';
+  await espera(2600);if(v===vez)foto();
+}
+function apaga(){
+  vez++;modo='off';$('#cam').className='off';$('#rotulo').textContent='Encender';$('#imagen').innerHTML='';$('#texto').textContent='He encontrado esta cámara. Enciéndela.';
+  for(const x of ['#menu','#osd','#fecha'])muestra(x,0);$('#fin').hidden=true;$('#cam').hidden=false;
+}
+$('#boton').onclick=()=>modo==='off'?enciende():apaga();
+$('#otra').onclick=()=>{apaga();scrollTo(0,0);$('#boton').focus()};apaga();
+}
+</script>
+</body>
+</html>

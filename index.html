@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examen final de Quique</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Diez preguntas. No vale copiar.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Examen final de Quique">
+<meta property="og:description" content="Diez preguntas. No vale copiar.">
+<meta property="og:url" content="https://quique-such.github.io/examen-final/">
+<meta property="og:image" content="https://quique-such.github.io/examen-final/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fff'/><text x='16' y='25' font-size='25' font-weight='bold' text-anchor='middle' fill='%23d3122a'>10</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#fff;--cuadro:#cfe3f5;--tinta:#1c2333;--boli:#1b3fa8;--rojo:#d3122a;--g:28px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--tinta);font:18px/var(--g) Andika,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip;
+  background:linear-gradient(90deg,#0000 27px,#f08a98 27px 29px,#0000 29px),linear-gradient(var(--cuadro) 1px,#0000 1px) 0 0/var(--g) var(--g),linear-gradient(90deg,var(--cuadro) 1px,#0000 1px) 0 0/var(--g) var(--g),var(--papel)}
+@media(min-width:640px){body{background-position:calc(50vw - 300px) 0,0 0,0 0}}
+main{max-width:600px;margin:auto;padding:var(--g) 20px calc(var(--g)*2) 44px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2{margin:0;font-weight:700;text-wrap:balance}
+.mano{font-family:"Gochi Hand",cursive;color:var(--boli)}
+.rojo{font-family:"Gochi Hand",cursive;color:var(--rojo)}
+:focus-visible{outline:3px solid var(--boli);outline-offset:3px;border-radius:6px}
+#portada h1{font-size:clamp(42px,12.5vw,62px);line-height:1.05;margin:calc(var(--g)*1.5) 0 var(--g)}
+dl{margin:0 0 var(--g)}
+dl div{padding:7px 0;border-bottom:2px dotted #8b98b0;background:#fff}
+dt{display:inline}dd{display:inline;margin:0 0 0 6px;font-size:25px}
+.boton{appearance:none;border:0;background:var(--boli);color:#fff;font:700 20px/1.2 Andika,system-ui,sans-serif;padding:18px 24px;border-radius:12px;width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.boton:active{transform:translateY(2px)}
+#pregunta{flex:1;display:flex;flex-direction:column}
+#cabecera{display:flex;justify-content:space-between;gap:12px;font-size:16px;color:#46506a}
+#pregunta h2{font-size:26px;line-height:34px;margin:var(--g) 0 20px}
+#opciones{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#opciones button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;line-height:25px;color:inherit;background:#fff;border:2px solid #8b98b0;border-radius:4px 14px 6px 12px;padding:13px 14px;cursor:pointer}
+#opciones .letra{position:relative;flex:none;width:26px;text-align:center;font-weight:700}
+#opciones svg{position:absolute;left:-10px;top:-10px;width:46px;height:46px;overflow:visible}
+#opciones path,#circulo path{fill:none;stroke:var(--boli);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;animation:traza .45s ease-out}
+#opciones button:disabled{cursor:default;color:#5d6780}
+#opciones button.elegida{border-color:var(--boli);color:var(--tinta)}
+#correccion{min-height:104px;padding:16px 0 12px;font-size:29px;line-height:31px;transform:rotate(-2deg);transform-origin:0 50%}
+#correccion span{display:inline-block;background:#fff;border-radius:8px;padding:0 4px;animation:escribe .35s ease-out}
+#siguiente{margin-top:auto}
+#nota{text-align:center}
+#circulo{position:relative;width:250px;margin:calc(var(--g)*1.2) auto 10px;padding:46px 0 42px}
+#circulo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#circulo path{stroke:var(--rojo);stroke-width:5;animation-duration:1s}
+#circulo b{font-size:92px;line-height:1;font-weight:400;display:block;transform:rotate(-5deg)}
+#nota h2{font-size:30px;line-height:36px;background:#fff}
+#nota .rojo.obs{font-size:29px;line-height:32px;margin:14px 0 24px;transform:rotate(-2deg);background:#fff}
+#nota p{margin:0 0 16px;background:#fff}
+#repetir{background:none;border:0;color:var(--boli);font:inherit;text-decoration:underline;padding:16px;cursor:pointer}
+@keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes escribe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section id="portada">
+    <h1>Examen final de Quique</h1>
+    <dl>
+      <div><dt>Alumna:</dt><dd class="mano" id="alumna"></dd></div>
+      <div><dt>Asignatura:</dt><dd class="mano">Novio, nivel avanzado</dd></div>
+      <div><dt>Preguntas:</dt><dd class="mano">10, y alguna con mala idea</dd></div>
+      <div><dt>Material permitido:</dt><dd class="mano">ninguno. Llamar a su madre es copiar</dd></div>
+    </dl>
+    <button class="boton" id="empezar" type="button">Empezar el examen</button>
+  </section>
+  <section id="pregunta" hidden>
+    <div id="cabecera"><span>Examen final de Quique</span><span id="cuenta"></span></div>
+    <h2 id="enunciado" tabindex="-1"></h2>
+    <ol id="opciones"></ol>
+    <div id="correccion" class="rojo" aria-live="polite"></div>
+    <button class="boton" id="siguiente" type="button" hidden>Siguiente pregunta</button>
+  </section>
+  <section id="nota" hidden>
+    <div id="circulo"><svg viewBox="0 0 250 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M190 28C130-4 34 14 16 88S84 200 150 188 252 112 226 58 120 2 70 30"/></svg><b class="rojo" id="cifra"></b></div>
+    <h2 id="veredicto" tabindex="-1"></h2>
+    <p class="rojo obs" id="obs"></p>
+    <p>El tribunal ha leído tus respuestas y ha tomado una decisión.</p>
+    <a class="boton" id="resultado">Ver el resultado final</a>
+    <button id="repetir" type="button">Repetir el examen</button>
+  </section>
+</main>
+<script>
+{
+const ALUMNA='Alba';
+const REGALOS={e:'escapada/',r:'camara/',l:'bolso/',h:'taller/'};
+const PREGUNTAS=[
+  ['Quique dice «cinco minutos y salgo». ¿Cuánto falta?',[
+    ['Cinco minutos','¿Seguro que lo conoces?',0],
+    ['Veinte minutos','Bien. Se nota que has estudiado.',1],
+    ['Aún no se ha duchado','¡Matrícula de honor!',1],
+    ['Ya no salimos','Duro, pero posible. Medio punto.',.5]]],
+  ['Un sábado perfecto acaba…',[
+    ['Con las manos llenas de harina, barro o pintura','Y la cocina también. Correcto.',1,'h'],
+    ['En un pueblo que no sabíamos ni que existía','Y sin sitio para aparcar. Correcto.',1,'e'],
+    ['Estrenando algo, aunque sea para cenar en casa','El sofá merece un respeto. Bien.',1,'l'],
+    ['Viendo fotos viejas y riéndonos de los pelos','Los de Quique, sobre todo.',1,'r']]],
+  ['¿Qué hace Quique cuando dice «te estoy escuchando»?',[
+    ['Escucharme','Qué bonito. Mal.',0],
+    ['Pensar en otra cosa','Correcto. Lo siente mucho.',1],
+    ['Asentir cada ocho segundos','¡Lo has cronometrado! Perfecto.',1],
+    ['Mirar el portátil','Correcto. Está en ello.',1]]],
+  ['¿Qué hay siempre en tu móvil?',[
+    ['8.000 fotos, 300 de la misma cena','Y en todas sale alguien masticando.',1,'r'],
+    ['Una cesta de la compra sin terminar','«Me lo pienso», dijo en marzo.',1,'l'],
+    ['Catorce pestañas de hoteles sin reservar','La número nueve tenía buena pinta.',1,'e'],
+    ['Vídeos guardados de «esto lo hacemos»','Hechos hasta la fecha: cero.',1,'h']]],
+  ['Se va la luz en casa. ¿Qué haces?',[
+    ['Excusa perfecta: nos vamos por ahí','Con la nevera abierta. Muy bien.',1,'e'],
+    ['Sacar un juego y ganar a Quique a oscuras','Él dirá que no veía las cartas.',1,'h'],
+    ['Fotos a Quique chocándose con todo','Material de primera. Bien visto.',1,'r'],
+    ['Arreglarme a oscuras y que salga bien','Un talento que no se estudia.',1,'l']]],
+  ['En una discusión, ¿quién tiene razón?',[
+    ['Yo','Correcto.',1],
+    ['Yo, claro','Correcto también.',1],
+    ['Quique','Era una trampa. ¿Estás bien?',0],
+    ['Lo hablamos y vemos','Respuesta de examen. No cuela.',.5]]],
+  ['¿Qué queja es más tuya?',[
+    ['«No tengo nada que ponerme»','El armario no opina lo mismo.',1,'l'],
+    ['«No tenemos ni una foto decente juntos»','Quique sale con los ojos cerrados.',1,'r'],
+    ['«Siempre hacemos lo mismo»','El tribunal lo apunta. En serio.',1,'h'],
+    ['«Hace mil que no vamos a ningún sitio»','Ir al súper no cuenta, no.',1,'e']]],
+  ['Te sobra una tarde entera. ¿Qué cae?',[
+    ['Coger el coche y a ver dónde acabamos','Conduce el que no se pierda.',1,'e'],
+    ['Una vuelta por tiendas, «solo mirando»','Ya. «Solo mirando».',1,'l'],
+    ['Probar algo nuevo que me va a salir fatal','Se valora la actitud.',1,'h'],
+    ['Ordenar las fotos del móvil','Vas por 2019 y ya estás llorando.',1,'r']]],
+  ['Quique gana una rifa y te deja elegir premio.',[
+    ['Un álbum con nuestras mejores fotos','Habrá que encontrar alguna.',1,'r'],
+    ['Dos plazas en una clase rarísima','Quique ya está sudando.',1,'h'],
+    ['Una noche de hotel con desayuno','Lo eliges por el desayuno. Normal.',1,'e'],
+    ['Algo bonito para llevar cada día','Que no sea a Quique. Correcto.',1,'l']]],
+  ['Última. ¿Qué nota le pones a Quique como novio?',[
+    ['Un 10','El tribunal se ha emocionado.',1],
+    ['Un 10, pero sobre 20','El tribunal pide revisión.',.75],
+    ['Progresa adecuadamente','El tribunal lo enmarca.',1],
+    ['Que se presente en septiembre','El tribunal va a por los apuntes.',.5]]]
+];
+const $=s=>document.querySelector(s);
+let n,nota,pistas,ultima;
+$('#alumna').textContent=ALUMNA;
+function ver(id){for(const s of ['portada','pregunta','nota']){$('#'+s).hidden=s!==id}scrollTo(0,0)}
+function empezar(){n=0;nota=0;pistas={e:0,r:0,l:0,h:0};ver('pregunta');pinta()}
+function pinta(){
+  const [texto,ops]=PREGUNTAS[n];
+  $('#cuenta').textContent=`${n+1} de ${PREGUNTAS.length}`;
+  $('#enunciado').textContent=texto;
+  $('#correccion').textContent='';$('#siguiente').hidden=true;
+  $('#opciones').replaceChildren(...ops.map((o,i)=>{
+    const li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.innerHTML=`<span class="letra">${'abcd'[i]})</span><span></span>`;
+    b.lastChild.textContent=o[0];b.onclick=()=>responde(b,o);li.append(b);return li}));
+  scrollTo(0,0);$('#enunciado').focus({preventScroll:true});
+}
+function responde(b,[,rojo,puntos,pista]){
+  for(const x of $('#opciones').querySelectorAll('button'))x.disabled=true;
+  b.classList.add('elegida');
+  b.firstChild.insertAdjacentHTML('beforeend','<svg viewBox="0 0 46 46" aria-hidden="true"><path pathLength="1" d="M34 7C20 0 4 8 4 24s16 20 28 15 13-26 0-32S14 5 9 12"/></svg>');
+  nota+=puntos;
+  if(pista){pistas[pista]++;ultima=pista}
+  const s=document.createElement('span');s.textContent=rojo;$('#correccion').replaceChildren(s);
+  $('#siguiente').textContent=n===PREGUNTAS.length-1?'Entregar el examen':'Siguiente pregunta';
+  $('#siguiente').hidden=false;$('#siguiente').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function fin(){
+  const cifra=String(Math.round(nota*100)/100).replace('.',',');
+  const [v,o]=nota>=10?['Matrícula de honor','Sospechoso. ¿Quién te ha pasado las preguntas?']
+    :nota>=9?['Sobresaliente','Lo conoces mejor que él mismo. Suerte con eso.']
+    :nota>=8?['Notable','Muy bien. Has perdido puntos por buena persona.']
+    :['Notable, por cariño','Repasa el tema 1: «Cinco minutos y salgo».'];
+  $('#cifra').textContent=cifra;$('#veredicto').textContent=v;$('#obs').textContent=o;
+  const max=Math.max(...Object.values(pistas)),ganan=Object.keys(REGALOS).filter(p=>pistas[p]===max);
+  $('#resultado').href=REGALOS[ganan.includes(ultima)?ultima:ganan[0]];
+  ver('nota');$('#veredicto').focus({preventScroll:true});
+}
+$('#empezar').onclick=empezar;$('#repetir').onclick=empezar;
+$('#siguiente').onclick=()=>{++n<PREGUNTAS.length?pinta():fin()};
+}
+</script>
+</body>
+</html>
