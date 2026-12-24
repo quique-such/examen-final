@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:#05080b;border-radius:3px;font:26px/1.05 VT323,monospace;color:#fff}
 #imagen{position:absolute;inset:0;transition:transform .25s}
 #imagen.zoom{transform:scale(2)}
-#imagen svg,#imagen img{display:block;width:100%;height:100%;object-fit:cover}
+#imagen img{display:block;width:100%;height:100%;object-fit:cover}
 #fecha{position:absolute;right:12px;bottom:8px;font-size:30px;color:var(--fecha);text-shadow:0 0 2px #000,0 0 3px #000,0 0 8px #c33d00}
 #osd{position:absolute;left:12px;top:8px;text-shadow:0 1px 2px #000,0 0 4px #000}
 #menu{position:absolute;inset:0;background:#123a7a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:12px}
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #fin{min-height:100vh;min-height:100dvh;background:#1f5fa8;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:200px 22px 32px}
 #copias{position:absolute;inset:0;max-width:560px;margin:auto;pointer-events:none}
 .copia{position:absolute;width:min(43vw,220px);background:#fff;padding:8px 8px 24px;box-shadow:0 4px 0 #17477d;transform:rotate(var(--r));animation:cae .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d)}
-.copia svg,.copia img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.copia img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 #regalo{width:min(78vw,370px);position:relative;animation:llega .8s 1s cubic-bezier(.2,1.5,.4,1) both}
 #fin h1{position:relative;font-weight:400;font-size:clamp(25px,7vw,38px);line-height:1.25;margin:24px 0 12px;max-width:560px;text-wrap:balance}
 #fin p{position:relative;font:28px/1.1 VT323,monospace;margin:0 0 22px;max-width:420px;text-wrap:balance}
@@ -102,28 +102,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="../comun.js"></script>
 <script>
 {
-const cara=(ojo)=>`<circle cx="-14" cy="3" r="4.5" fill="${ojo}"/><circle cx="14" cy="3" r="4.5" fill="${ojo}"/><path d="M-14 17q14 17 28 0z" fill="#8f1c2f"/>`;
-const ella=(x,y,s,ojo='#23130d')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 0C-54-66 54-66 46 0L58 92H-58Z" fill="#3a2118"/><path d="M-13 28h26v34h-26z" fill="#dc9a76"/><path d="M-76 190C-78 84-44 56 0 60S78 84 76 190Z" fill="#ff5fa2"/><ellipse rx="37" ry="42" fill="#f6bf9d"/><path d="M-39 0C-36-54 36-54 39 0 24-8 8-20 0-34-8-18-22-6-39 0Z" fill="#3a2118"/>${cara(ojo)}</g>`;
-const el=(x,y,s,ojo='#23130d')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15 28h30v34h-30z" fill="#cf8d68"/><path d="M-88 190C-90 84-50 56 0 60S90 84 88 190Z" fill="#2f6fb5"/><circle cx="-38" cy="4" r="9" fill="#e5a47e"/><circle cx="38" cy="4" r="9" fill="#e5a47e"/><ellipse rx="38" ry="43" fill="#efb28e"/><path d="M-40-2C-50-60 50-62 40-2 36-18 22-24 0-22S-36-18-40-2Z" fill="#2a1a14"/>${cara(ojo)}</g>`;
-const svg=d=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
-const DIBUJO=[
-  svg(`<path d="M0 0h400v300H0z" fill="#8ed3f2"/><path d="M0 150h400v70H0z" fill="#2d9cc4"/><path d="M0 210q200-26 400 0v90H0z" fill="#f4dc9c"/>${ella(108,140,1)}${el(212,130,1)}<defs><filter id="fd"><feGaussianBlur stdDeviation="5"/></filter></defs><path d="M420 10C320 0 236 62 250 152s90 142 170 130Z" fill="#e79a7d" filter="url(#fd)"/><path d="M420 60C350 56 296 96 304 152s60 92 116 86Z" fill="#f2b59d" filter="url(#fd)"/>`),
-  svg(`<path d="M0 0h400v300H0z" fill="#1a1430"/><g fill="#ffd84a" opacity=".55"><circle cx="50" cy="50" r="13"/><circle cx="120" cy="30" r="9"/><circle cx="270" cy="34" r="14"/><circle cx="350" cy="70" r="10"/><circle cx="200" cy="58" r="8"/></g>${ella(130,140,1.05,'#ff1f1f')}${el(262,130,1.05,'#ff1f1f')}`),
-  svg(`<path d="M0 0h400v300H0z" fill="#fff"/><path d="M0 0h50v300H0zM100 0h50v300h-50zM200 0h50v300h-50zM300 0h50v300h-50z" fill="#e3424f" opacity=".55"/><path d="M0 0h400v50H0zM0 100h400v50H0zM0 200h400v50H0z" fill="#e3424f" opacity=".55"/><circle cx="200" cy="152" r="118" fill="#c9d3dc"/><circle cx="200" cy="148" r="116" fill="#fff"/><circle cx="200" cy="148" r="80" fill="#eef2f6"/><path d="M160 130c14-20 54-16 60 4s-22 14-30 26-44-8-30-30z" fill="#c4502b" opacity=".75"/><g fill="#a8682f"><circle cx="230" cy="172" r="5"/><circle cx="244" cy="160" r="3"/><circle cx="222" cy="186" r="3"/><circle cx="168" cy="186" r="4"/></g><path d="M243 112q14 6 10 20" fill="none" stroke="#4c9a4a" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="#7f8b98" stroke-linecap="round"><path d="M40 60v60q0 14 14 14t14-14V60M54 60v190" stroke-width="7"/><path d="M344 250V60q26 40 18 96h-18" stroke-width="7" fill="#aab6c2"/></g>`),
-  svg(`<path d="M0 0h400v300H0z" fill="#a9dcf0"/><path d="M0 190h400v110H0z" fill="#69b35c"/><path d="M52 90h18v120H52zM330 80h20v130h-20z" fill="#7b4a2b"/><circle cx="60" cy="80" r="48" fill="#3f8d4a"/><circle cx="340" cy="70" r="56" fill="#3f8d4a"/><defs><filter id="fm" x="-60%" width="220%"><feGaussianBlur stdDeviation="17 1"/></filter></defs><g filter="url(#fm)">${ella(206,136,1.1)}</g>`),
-  svg(`<path d="M0 0h400v300H0z" fill="#ff9a5c"/><path d="M0 0h400v90H0z" fill="#f2668b"/><circle cx="200" cy="150" r="62" fill="#ffe08a"/><path d="M0 210l70-80 60 60 50-40 60 50 70-90 90 100v90H0z" fill="#6b3a78"/><path d="M0 240h400v60H0z" fill="#3d2458"/><path d="M60 300c4-50 50-66 98-68h84c48 2 94 18 98 68z" fill="#2f6fb5"/><path d="M168 200h64v44h-64z" fill="#cf8d68"/><circle cx="117" cy="146" r="17" fill="#e5a47e"/><circle cx="283" cy="146" r="17" fill="#e5a47e"/><path d="M120 150C106 30 294 30 280 150c-4 50-34 74-80 74s-76-24-80-74z" fill="#2a1a14"/><path d="M180 84q18-16 34 2M172 102q28-18 52 2" fill="none" stroke="#4a3026" stroke-width="5" stroke-linecap="round"/>`)
-];
 const FOTOS=[
-  {foto:'',fecha:"14 08 '04",texto:'Preciosa. El dedo también quería salir.'},
-  {foto:'',fecha:"31 12 '04",texto:'Ojos rojos. O era el flash, o las horas.'},
-  {foto:'',fecha:"02 03 '05",texto:'«Espera, que hago una foto». Tarde.'},
-  {foto:'',fecha:"19 05 '05",texto:'Dijiste que no te estabas moviendo.'},
-  {foto:'',fecha:"07 09 '05",texto:'Atardecer inolvidable. Lo tapa Quique.'}
+  {foto:'fotos/1-primera.jpg',fecha:"16 02 '25",texto:'Nuestra primera foto. Ninguno se acuerda de hacerla.'},
+  {foto:'fotos/2-salir.jpg',fecha:"24 04 '25",texto:'El día que te pedí salir. Sigo sin creerme el sí.'},
+  {foto:'fotos/3-budapest.jpg',fecha:"03 10 '25",texto:'Budapest. Tú, tan seria como siempre.'},
+  {foto:'fotos/4-marrakech.jpg',fecha:"24 08 '26",texto:'Marrakech, primer viaje. Cringe con vistas.'},
+  {foto:'fotos/5-durmiendo.jpg',fecha:"04 09 '26",texto:'Dormida y preciosa. Bueno, dormida.'}
 ];
 const TITULO='Te regalo una cámara del 2000';
 const CIERRE='Hace fotos peores que tu móvil. Por eso es mejor. La primera, juntos.';
 const $=s=>document.querySelector(s),espera=ms=>new Promise(r=>setTimeout(r,ms));
-const imagen=i=>FOTOS[i].foto?`<img src="${FOTOS[i].foto}" alt="">`:DIBUJO[i%DIBUJO.length];
+const imagen=i=>`<img src="${FOTOS[i].foto}" alt="">`;
 let ac,i=0,modo='off',sel=0,vez=0;
 function pi(f,d=.09,cuando=0,tipo='square',v=.05){try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+cuando;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
 const muestra=(id,si)=>{$(id).hidden=!si};
@@ -157,7 +146,7 @@ function mueve(d){
 $('#ant').onclick=()=>mueve(-1);$('#sig').onclick=()=>mueve(1);
 $('#ok').onclick=()=>{if(modo==='llena')decide();else if(modo==='foto'){pi(1300,.05);$('#imagen').classList.toggle('zoom')}};
 async function enciende(){
-  const v=++vez;modo='espera';i=0;$('#cam').className='on';$('#rotulo').textContent='Apagar';
+  const v=++vez;modo='espera';i=0;FOTOS.forEach(f=>{new Image().src=f.foto});$('#cam').className='on';$('#rotulo').textContent='Apagar';
   [660,880,1320].forEach((f,k)=>pi(f,.12,k*.12));
   $('#menu').innerHTML='<p class="gordo">Hola, Alba</p><p>Batería: poca, como siempre</p>';muestra('#menu',1);
   $('#texto').textContent='Usa las flechas para pasar las fotos. OK hace zoom.';
